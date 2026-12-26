@@ -11,16 +11,12 @@ jumlahData = 0
 
 
 def garis():
-LEBAR = 40
-
-
-def garis():
-    print("=" * LEBAR)
+    print("=" * 78)
 
 
 def judul(teks):
     garis()
-    print(teks.center(LEBAR))
+    print(teks.center(78))
     garis()
 
 
@@ -78,16 +74,16 @@ def tampilkan_data():
         print("Belum ada data mahasiswa.")
         return
 
+    print(f"{'No.':<5} {'NIM':<16} {'Nama':<24} {'Program Studi':<22} {'Semester':<8}")
+    print("-" * 78)
+
     for i in range(jumlahData):
         mhs = dataMahasiswa[i]
-        print(f"Mahasiswa ke-{i + 1}")
-        print(f"NIM      : {mhs[0]}")
-        print(f"Nama     : {mhs[1]}")
-        print(f"Prodi    : {mhs[2]}")
-        print(f"Semester : {mhs[3]}")
-        print("-" * LEBAR)
+        print(f"{i + 1:<5} {mhs[0]:<16} {mhs[1]:<24} {mhs[2]:<22} {mhs[3]:<8}")
 
+    garis()
     print(f"Jumlah data: {jumlahData}")
+
 
 def cari_data():
     judul("PENCARIAN MAHASISWA")
