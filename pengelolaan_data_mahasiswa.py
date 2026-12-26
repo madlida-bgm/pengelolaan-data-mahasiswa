@@ -3,21 +3,23 @@
 # Mata Kuliah: Logika dan Algoritma
 # Kapasitas maksimum: 50 mahasiswa
 # Penyimpanan: list Python (tanpa database/library eksternal)
+# Versi: Responsif / Rapi untuk tampilan layar HP & Desktop
 # ============================================================
 
 KAPASITAS = 50
+LEBAR = 44
 dataMahasiswa = []
 jumlahData = 0
 
 
-def garis():
-    print("=" * 78)
+def garis(karakter="="):
+    print(karakter * LEBAR)
 
 
 def judul(teks):
-    garis()
-    print(teks.center(78))
-    garis()
+    garis("=")
+    print(teks.center(LEBAR))
+    garis("=")
 
 
 def cari_indeks(nim_dicari):
@@ -37,26 +39,26 @@ def tambah_data():
         print("Kapasitas penuh. Maksimal 50 mahasiswa.")
         return
 
-    nim = input("Masukkan NIM             : ").strip()
+    nim = input("NIM           : ").strip()
     if nim == "":
         print("NIM tidak boleh kosong.")
         return
 
     if cari_indeks(nim) != -1:
-        print("NIM telah terdaftar. Gunakan NIM yang berbeda.")
+        print("NIM telah terdaftar. Gunakan NIM lain.")
         return
 
-    nama = input("Masukkan nama mahasiswa  : ").strip()
-    prodi = input("Masukkan program studi   : ").strip()
+    nama = input("Nama Mahasiswa: ").strip()
+    prodi = input("Program Studi : ").strip()
 
     if nama == "" or prodi == "":
         print("Nama dan program studi tidak boleh kosong.")
         return
 
     try:
-        semester = int(input("Masukkan semester        : "))
+        semester = int(input("Semester      : "))
         if semester < 1:
-            print("Semester harus berupa angka minimal 1.")
+            print("Semester harus angka minimal 1.")
             return
     except ValueError:
         print("Semester harus diisi dengan angka.")
@@ -74,29 +76,31 @@ def tampilkan_data():
         print("Belum ada data mahasiswa.")
         return
 
-    print(f"{'No.':<5} {'NIM':<16} {'Nama':<24} {'Program Studi':<22} {'Semester':<8}")
-    print("-" * 78)
-
     for i in range(jumlahData):
         mhs = dataMahasiswa[i]
-        print(f"{i + 1:<5} {mhs[0]:<16} {mhs[1]:<24} {mhs[2]:<22} {mhs[3]:<8}")
+        print(f"[{i + 1}] {mhs[1]}")
+        print(f"    NIM      : {mhs[0]}")
+        print(f"    Prodi    : {mhs[2]}")
+        print(f"    Semester : {mhs[3]}")
+        if i < jumlahData - 1:
+            garis("-")
 
-    garis()
-    print(f"Jumlah data: {jumlahData}")
+    garis("=")
+    print(f"Total data: {jumlahData} / {KAPASITAS}")
 
 
 def cari_data():
     judul("PENCARIAN MAHASISWA")
-    nim_dicari = input("Masukkan NIM yang dicari : ").strip()
+    nim_dicari = input("Masukkan NIM yang dicari: ").strip()
     indeks = cari_indeks(nim_dicari)
 
     if indeks != -1:
         mhs = dataMahasiswa[indeks]
         print("Data mahasiswa ditemukan:")
-        print(f"NIM            : {mhs[0]}")
-        print(f"Nama           : {mhs[1]}")
-        print(f"Program Studi  : {mhs[2]}")
-        print(f"Semester       : {mhs[3]}")
+        print(f"NIM      : {mhs[0]}")
+        print(f"Nama     : {mhs[1]}")
+        print(f"Prodi    : {mhs[2]}")
+        print(f"Semester : {mhs[3]}")
     else:
         print("Data mahasiswa tidak ditemukan.")
 
@@ -122,26 +126,26 @@ def hapus_data():
     dataMahasiswa.pop()
     jumlahData -= 1
 
-    print(f"Data mahasiswa atas nama {nama_terhapus} berhasil dihapus.")
+    print(f"Data {nama_terhapus} berhasil dihapus.")
 
 
 def tampilkan_kapasitas():
     judul("INFORMASI KAPASITAS DATA")
-    print(f"Jumlah mahasiswa tersimpan : {jumlahData}")
-    print(f"Kapasitas maksimal         : {KAPASITAS}")
-    print(f"Sisa kapasitas             : {KAPASITAS - jumlahData}")
+    print(f"Tersimpan : {jumlahData}")
+    print(f"Maksimal  : {KAPASITAS}")
+    print(f"Sisa      : {KAPASITAS - jumlahData}")
 
 
 def menu_utama():
     while True:
-        judul("SISTEM PENGELOLAAN DATA MAHASISWA")
+        judul("PENGELOLAAN DATA MAHASISWA")
         print("1. Tambah Data Mahasiswa")
         print("2. Tampilkan Semua Data Mahasiswa")
         print("3. Cari Mahasiswa Berdasarkan NIM")
         print("4. Hapus Data Mahasiswa")
-        print("5. Tampilkan Jumlah dan Kapasitas Data")
+        print("5. Jumlah dan Kapasitas Data")
         print("6. Keluar")
-        garis()
+        garis("=")
 
         pilihan = input("Pilih menu (1-6): ").strip()
 
@@ -159,9 +163,9 @@ def menu_utama():
             print("Terima kasih. Program selesai.")
             break
         else:
-            print("Pilihan tidak valid. Masukkan angka 1 sampai 6.")
+            print("Pilihan tidak valid (1-6).")
 
-        input("\nTekan Enter untuk kembali ke menu...")
+        input("\nTekan Enter untuk lanjut...")
 
 
 if __name__ == "__main__":
